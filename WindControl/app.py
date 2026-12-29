@@ -93,6 +93,7 @@ with st.sidebar:
     st.header("Simulation settings")
     st.caption("Choose a wind disturbance and tune the feedback controller.")
     with st.form("settings", clear_on_submit=False):
+        submitted_top = st.form_submit_button("Run simulation", type="primary", width="stretch")
         st.subheader("Wind profile")
         kind = st.selectbox("Disturbance type", ["Step", "Gust", "Variable", "Constant"])
         initial = st.number_input("Initial wind (m/s)", 4.0, 22.0, 12.0, 0.5)
@@ -120,7 +121,8 @@ with st.sidebar:
             tau = st.number_input("Pitch actuator time constant (s)", 0.25, 2.0, 0.35, 0.05)
             filt = st.number_input("Derivative filter time constant (s)", 0.25, 2.0, 0.4, 0.05)
         compare = st.checkbox("Compare with fixed pitch", value=True)
-        submitted = st.form_submit_button("Run simulation", type="primary", width="stretch")
+        submitted_bottom = st.form_submit_button("Apply settings & run", type="primary", width="stretch")
+        submitted = submitted_top or submitted_bottom
     st.caption("Model time step: 0.05 s. This is a reduced-order engineering simulator, not a turbine operating tool.")
 
 st.title("WindControl")
@@ -153,7 +155,8 @@ with st.container(border=True):
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Peak rotor speed", f'{m["peak_rpm"]:.2f} rpm')
     c2.metric("Peak overspeed", f'{m["overspeed_pct"]:.1f}%')
-    c3.metric("Settling time", settling_label(m))
+    c3.metric("Settling time", settling_label(m) if m["settling_applicable"] else "N/A",
+              help="Settling time is reported only for wind steps ending above rated wind.")
     c4.metric("Electrical energy", f'{m["energy_kwh"]:.2f} kWh')
 
 if m["overspeed_pct"] > 10:
