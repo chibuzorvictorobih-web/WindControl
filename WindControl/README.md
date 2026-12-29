@@ -37,23 +37,18 @@ Activate the environment:
 Install and run:
 
 ```bash
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
+python -m pip install -r WindControl/requirements.txt
+python -m streamlit run WindControl/app.py
 ```
 
 Open the local URL printed in the terminal (normally http://localhost:8501).
 
 ## Deploy to Streamlit Community Cloud
 
-1. Extract the project archive and create a GitHub repository called
-   **WindControl**.
-2. Upload the **contents** of the extracted WindControl folder to the repository
-   root, including the hidden `.streamlit` and `.github` folders.
-   The root must contain `app.py` and `requirements.txt`.
-3. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/), choose
-   Create app, and select the repository and branch (typically `main`).
-4. Set the main file path to `app.py`. Under advanced settings select Python
-   3.12, then deploy.
+1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) and choose Create app.
+2. Select the `chibuzorvictorobih-web/WindControl` repository and `main` branch.
+3. Set the main file path to `WindControl/app.py`. Under advanced settings select Python
+   3.12, then deploy. The configuration is at `.streamlit/config.toml` in the repository root.
 
 No API keys, private datasets, databases or secrets are required.
 
@@ -124,7 +119,7 @@ stability of the nonlinear turbine.
 | Air density | 1.225 kg/m³ |
 | Generator efficiency | 94% |
 | Rated rotor speed | 14.44 rpm |
-| Nominal rated wind | 10.77 m/s |
+| Nominal rated wind | 10.76 m/s |
 | Pitch angle limit | 45° |
 | Pitch rate limit | 8°/s |
 | Actuator time constant | 0.35 s |
@@ -162,6 +157,7 @@ remaining. The energy integral includes the whole run.
 ## Verification
 
 ```bash
+cd WindControl
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
@@ -176,20 +172,22 @@ this suite on pushes and pull requests.
 ## Project structure
 
 ```text
-WindControl/
-├── app.py
-├── windcontrol/
-│   ├── __init__.py
-│   └── model.py
-├── tests/
-│   ├── test_model.py
-│   └── test_app.py
+repository/
 ├── .streamlit/config.toml
 ├── .github/workflows/tests.yml
 ├── .gitignore
-├── requirements.txt
-├── requirements-dev.txt
-└── README.md
+├── README.md
+└── WindControl/
+    ├── app.py
+    ├── windcontrol/
+    │   ├── __init__.py
+    │   └── model.py
+    ├── tests/
+    │   ├── test_model.py
+    │   └── test_app.py
+    ├── requirements.txt
+    ├── requirements-dev.txt
+    └── README.md
 ```
 
 ## Model boundaries
